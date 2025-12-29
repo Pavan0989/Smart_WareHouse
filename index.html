@@ -213,9 +213,16 @@
         /* Dashboard Grid */
         .dashboard-grid {
             display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            grid-template-columns: repeat(4, 1fr);
             gap: 1.5rem;
             margin-bottom: 2rem;
+        }
+        
+        /* Ensure 4 columns on large screens */
+        @media (min-width: 1600px) {
+            .dashboard-grid {
+                grid-template-columns: repeat(4, 1fr);
+            }
         }
 
         /* Card */
@@ -228,6 +235,8 @@
             border: 1px solid var(--border);
             position: relative;
             overflow: hidden;
+            min-width: 0;
+            width: 100%;
         }
 
         .card::before {
@@ -702,9 +711,13 @@
         /* Responsive Styles */
         
         /* Large Tablets and Small Desktops */
-        @media (max-width: 1200px) {
+        @media (max-width: 1599px) {
             .dashboard-grid {
-                grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+                grid-template-columns: repeat(4, 1fr);
+            }
+            
+            .card {
+                min-width: 0;
             }
             
             .container {
@@ -723,7 +736,7 @@
         /* Tablets */
         @media (max-width: 968px) {
             .dashboard-grid {
-                grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+                grid-template-columns: repeat(2, 1fr);
                 gap: 1.25rem;
             }
             
@@ -1104,7 +1117,7 @@
             }
             
             .dashboard-grid {
-                grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+                grid-template-columns: repeat(2, 1fr);
             }
         }
 
